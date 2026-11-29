@@ -42,6 +42,9 @@ jobs:
             arch: arm64
     runs-on: ${{ matrix.runner }}
     container: ubuntu:20.04
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Install build dependencies
         run: |
@@ -55,11 +58,11 @@ jobs:
           cache: false
       - name: Resolve version
         run: |
+          version="0.0.0-$(printf '%s' "$GITHUB_SHA" | cut -c1-7)"
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-          else
-            echo "VERSION=0.0.0-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+            version="${GITHUB_REF_NAME#v}"
           fi
+          echo "VERSION=${version}" >> "$GITHUB_ENV"
       - name: Build linux/${{ matrix.arch }}
         run: |
           CGO_ENABLED=1 GOOS=linux GOARCH=${{ matrix.arch }} \
