@@ -1,4 +1,4 @@
-# Yenten Explorer
+# Yenten Block Explorer Go
 
 A self-contained, public **block explorer for Yenten (YTN)** written in Go. It
 indexes the Yenten blockchain into an embedded Pebble database and serves a web
@@ -17,7 +17,7 @@ secondary source/verifier).
 `linux/amd64` and `linux/arm64`, built on Ubuntu 20.04 (glibc 2.31), so they run
 on Ubuntu 20.04 and newer.
 
-## Why Yenten Explorer
+## Why Yenten Block Explorer Go
 
 - **Much faster than other explorers.** A lean single-process Go implementation
   with an embedded Pebble database — no external database, web server or
