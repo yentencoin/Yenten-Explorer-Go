@@ -175,6 +175,26 @@ timer). If you front the server with Cloudflare, add Cloudflare's ranges to
   `reorg_depth_guard` and the undo window. Deeper forks are refused with a clear
   diagnostic and the database is left unchanged.
 
+  Example `p2p` peers (public Yenten mainnet seeds; replace them if you prefer):
+
+  ```jsonc
+  "source_mode": "p2p",
+  "p2p": {
+    "peers": [
+      "51.81.87.15:9981",
+      "81.177.48.147:9981",
+      "46.250.248.103:9981",
+      "95.216.18.84:9981",
+      "213.199.39.178:9981",
+      "13.140.227.104:9981",
+      "31.220.93.115:9981",
+      "162.55.84.48:9981",
+      "67.38.23.57:9981"
+    ],
+    "max_peers": 8
+  }
+  ```
+
 ## 9. Optional RPC mode
 
 If you already run a Yenten Core node, you can use it as the live source and as a
@@ -182,7 +202,24 @@ cross-check:
 
 ```jsonc
 "source_mode": "rpc",
-"rpc": { "url": "http://127.0.0.1:9391", "cookie_file": "/home/yenten/.yenten/.cookie", "timeout": "15s" }
+"rpc": {
+  "url": "http://127.0.0.1:9982/",
+  "cookie_file": "/home/yenten/.yenten/.cookie",
+  "timeout": "15s"
+}
+```
+
+Or with user/password (example placeholders — replace them):
+
+```jsonc
+"source_mode": "rpc",
+"rpc": {
+  "url": "http://127.0.0.1:9982/",
+  "user": "111",
+  "password": "222",
+  "cookie_file": "",
+  "timeout": "15s"
+}
 ```
 
 The explorer requires the node **not** to be pruning and to have local blocks

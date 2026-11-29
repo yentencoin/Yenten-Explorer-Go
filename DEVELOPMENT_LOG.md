@@ -620,3 +620,15 @@ transient pre-reorg view; the persisted chain matches the network.
 - `README.md`: added **Why Yenten Explorer** — faster than other explorers,
   lower RAM, minimal disk footprint, simple install, near-instant multithreaded
   sync by reading `blk*.dat` directly.
+
+## 2026-11-29 — example P2P peers and RPC endpoint
+
+- `deploy/config.example.json`: real public Yenten peers (9 seeds) instead of the
+  `127.0.0.1` placeholder; RPC url defaults to `http://127.0.0.1:9982/` (user/
+  password stay empty in the template — prefer `cookie_file`/env).
+- `README.md`: new "Configuration example" section with the peers list and the
+  RPC block (example credentials `111`/`222`, marked as placeholders).
+- `INSTALL.md`: peers example in §8; RPC examples in §9 (cookie and user/password
+  variants, port 9982).
+- `readme_full_ru.md`: same examples in the configuration section.
+- Verified `config.Load("deploy/config.example.json")`: 9 peers, rpc url parsed.

@@ -138,6 +138,41 @@ For full installation, TLS, systemd, backup/restore, update and diagnostics, rea
 **[`INSTALL.md`](INSTALL.md)**. Helper scripts are documented in
 [`scripts/README.md`](scripts/README.md).
 
+## Configuration example
+
+Live-source settings (public Yenten peers and a local Yenten Core RPC endpoint).
+See [`deploy/config.example.json`](deploy/config.example.json) for every option.
+
+```jsonc
+"p2p": {
+  "peers": [
+    "51.81.87.15:9981",
+    "81.177.48.147:9981",
+    "46.250.248.103:9981",
+    "95.216.18.84:9981",
+    "213.199.39.178:9981",
+    "13.140.227.104:9981",
+    "31.220.93.115:9981",
+    "162.55.84.48:9981",
+    "67.38.23.57:9981"
+  ],
+  "max_peers": 8
+},
+
+"rpc": {
+  "url": "http://127.0.0.1:9982/",
+  "user": "111",
+  "password": "222",
+  "cookie_file": "",
+  "timeout": "15s"
+}
+```
+
+Set `"source_mode": "p2p"` to live-sync without `yentend`, or
+`"source_mode": "rpc"` to use a local Yenten Core node. The peers above are
+public examples; the RPC credentials are placeholders — replace them, or prefer
+`cookie_file`/environment variables.
+
 ## Documentation
 
 All project documentation lives in the repository root (stable paths):
