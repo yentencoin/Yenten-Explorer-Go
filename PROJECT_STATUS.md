@@ -1,15 +1,16 @@
 # Project status
 
-Updated: 2026-11-29 (v1.1.0). See `DEVELOPMENT_LOG.md` for the dated record and
+Updated: 2026-11-29 (v1.2.4). See `DEVELOPMENT_LOG.md` for the dated record and
 `DEVELOPMENT_STAGES.md` for per-stage acceptance criteria.
 
 ## Current version
 
-**1.2.0** — redesigned web UI (light default + dark toggle, gold accent, charts,
-copy-to-clipboard, LIVE status pill) on top of 1.1.0's multi-peer P2P,
-header-level fork/Reorg, corrected `PowLimit`/early nBits, transactional header
-cache, and wired `dial_retries`/`enable_live`. Schema **v3** (unchanged; existing
-DB opens without migration/reindex).
+**1.2.4** — hashrate now matches the network: 120-block `getnetworkhashps`-style
+average (sum of work over the last 120 blocks divided by the actual timespan),
+verified against `explorer.yentencoin.info` (~246.6 vs ~247.3 KH/s). On top of
+1.2.0's web redesign, 1.1.0's multi-peer P2P, header-level fork/Reorg, corrected
+`PowLimit`/early nBits, and transactional header cache. Schema **v3** (unchanged;
+existing DB opens without migration/reindex).
 
 ## Verified (this environment)
 
@@ -20,6 +21,12 @@ DB opens without migration/reindex).
 - **Live P2P** against the real Yenten network with the user's synced DB:
   3 simultaneous peers, PoW+nBits+MTP validated, tip advanced and caught up,
   `phase=live`, graceful shutdown closed all connections.
+- **Canonical chain**: block hashes at 2333450/2333455/2333480 match
+  `explorer.yentencoin.info` `getblockhash`.
+- **CI**: `.github/workflows/build.yml` — vet+test on ubuntu-latest; binaries
+  built in an `ubuntu:20.04` container (glibc 2.31, so they run on 20.04+),
+  linux/amd64 + linux/arm64; tag `v*` publishes a GitHub Release with the
+  archives and sha256 sums.
 
 ## Done
 
@@ -73,7 +80,8 @@ DB opens without migration/reindex).
 - **Single header chain per poll**: a peer that cannot anchor to the local chain
   is ignored (not banned). Full multi-peer header voting (adopting the heaviest
   across peers) is future work; blocks are already fetched from multiple peers.
-- **arm64**: Yespower requires CGO; no aarch64 cross-toolchain in this env.
+- **arm64**: built in CI via `gcc-aarch64-linux-gnu`; the local dev env has no
+  aarch64 cross-toolchain, so local builds are amd64-only.
 - **Full 2.3M-block reindex** not re-run here (disk); validated by unit/race tests
   and live sync.
 

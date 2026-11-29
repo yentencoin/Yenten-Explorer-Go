@@ -583,3 +583,16 @@ match `explorer.yentencoin.info` `getblockhash`. The earlier high value was a
 transient pre-reorg view; the persisted chain matches the network.
 
 `go test ./...` → 15 packages ok; vet clean.
+
+## 2026-11-29 — v1.2.4: repository, MIT license, GitHub Actions builds
+
+- Published to https://github.com/yentencoin/Yenten-Explorer-Go (module path is
+  now `github.com/yentencoin/Yenten-Explorer-Go`; imports updated).
+- Added MIT `LICENSE`.
+- Added `.github/workflows/build.yml`:
+  - `test` on ubuntu-latest (`go vet`, `go test ./...`);
+  - `build` inside an `ubuntu:20.04` container (glibc 2.31) → binaries run on
+    Ubuntu 20.04+, for `linux/amd64` (native) and `linux/arm64`
+    (`gcc-aarch64-linux-gnu` cross);
+  - `release` on tags `v*` → GitHub Release with `.tar.gz` + `.sha256`.
+- Tagged `v1.2.4`; the release is produced by CI (not from the local `dist/`).
