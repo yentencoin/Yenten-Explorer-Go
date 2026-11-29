@@ -1,0 +1,48 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>Block <span class="accent">#{{fmtInt .Block.Height}}</span></h1>
+  <span class="pill ghost">{{.Age .Block.Time}}</span>
+</div>
+
+<section class="detail-grid">
+  <div class="panel detail-main">
+    <div class="panel-head"><h2>Header</h2></div>
+    <dl class="detail-list">
+      <dt>Hash</dt><dd class="mono copyable" data-copy="{{.Block.Hash}}">{{.Block.Hash}}</dd>
+      <dt>Previous</dt><dd class="mono">{{if ne .Block.PrevHash "0000000000000000000000000000000000000000000000000000000000000000"}}<a href="/block/{{.Block.PrevHash}}">{{.Block.PrevHash}}</a>{{else}}<span class="muted">— genesis —</span>{{end}}</dd>
+      {{if .Block.NextHash}}<dt>Next</dt><dd class="mono"><a href="/block/{{.Block.NextHash}}">{{.Block.NextHash}}</a></dd>{{end}}
+      <dt>Time</dt><dd>{{.BlockTime}}</dd>
+      <dt>Merkle root</dt><dd class="mono copyable" data-copy="{{.Block.MerkleRoot}}">{{.Block.MerkleRoot}}</dd>
+      <dt>Difficulty</dt><dd>{{fmtDiff .Block.Difficulty}}</dd>
+      <dt>Version</dt><dd>{{.Block.Version}}</dd>
+      <dt>Nonce</dt><dd>{{.Block.Nonce}}</dd>
+      <dt>Size</dt><dd>{{.Block.Size}} B</dd>
+      <dt>Transactions</dt><dd>{{.Block.TxCount}}</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="panel-head"><h2>Transactions <span class="muted">({{.Block.TxCount}})</span></h2></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>TxID</th><th>Type</th><th class="num">Value</th><th class="num">In</th><th class="num">Out</th><th class="num">Size</th></tr></thead>
+      <tbody>
+      {{range $i, $tx := .Block.Transactions}}
+        <tr>
+          <td class="muted">{{$i}}</td>
+          <td class="mono"><a href="/tx/{{$tx.TxID}}">{{short $tx.TxID}}</a></td>
+          <td>{{if $tx.IsCoinbase}}<span class="badge coinbase">coinbase</span>{{else}}<span class="badge">transfer</span>{{end}}</td>
+          <td class="num">{{$.FormatYTN $tx.ValueOut}} YTN</td>
+          <td class="num muted">{{$tx.InCount}}</td>
+          <td class="num muted">{{$tx.OutCount}}</td>
+          <td class="num muted">{{$tx.Size}} B</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="7" class="empty">No transactions.</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{end}}

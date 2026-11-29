@@ -1,0 +1,12 @@
+{{define "content"}}
+<div class="page-head"><h1>Search</h1></div>
+<div class="panel search-result">
+{{if .Error}}
+  <div class="notice">{{.Error}}</div>
+  <p class="muted">You can search by block height, block hash, transaction ID, or address.</p>
+{{else}}
+  <p>Found {{.Kind}}:</p>
+  <p><a class="mono strong" href="{{.URL}}">{{.Value}}</a></p>
+{{end}}
+</div>
+{{end}}

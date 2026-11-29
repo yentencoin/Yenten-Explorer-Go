@@ -1,0 +1,68 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>Transaction</h1>
+  {{if .Tx.IsCoinbase}}<span class="badge coinbase">coinbase</span>{{else}}<span class="badge">transfer</span>{{end}}
+</div>
+
+<section class="kpi-grid compact">
+  <div class="kpi"><span class="kpi-label">Total Output</span><span class="kpi-value">{{.FormatYTN .Tx.ValueOut}} <small>YTN</small></span></div>
+  <div class="kpi"><span class="kpi-label">Fee</span><span class="kpi-value">{{if .TxFeeKnown}}{{.TxFee}} <small>YTN</small>{{else}}<span class="muted">—</span>{{end}}</span></div>
+  <div class="kpi"><span class="kpi-label">Confirmations</span><span class="kpi-value">{{fmtInt .TxConfirmations}}</span></div>
+  <div class="kpi"><span class="kpi-label">Size</span><span class="kpi-value">{{fmtInt .Tx.Size}} <small>B</small></span></div>
+</section>
+
+<div class="panel detail-main">
+  <div class="panel-head"><h2>Overview</h2></div>
+  <dl class="detail-list">
+    <dt>TxID</dt><dd class="mono copyable" data-copy="{{.Tx.TxID}}">{{.Tx.TxID}}</dd>
+    <dt>Block</dt><dd>{{if ge .Tx.Height 0}}<a href="/block/{{.Tx.BlockHash}}">{{fmtInt .Tx.Height}}</a>{{else}}<span class="muted">unconfirmed</span>{{end}}</dd>
+    <dt>Time</dt><dd>{{.TxTime}}</dd>
+    <dt>Inputs</dt><dd>{{.Tx.InCount}}</dd>
+    <dt>Outputs</dt><dd>{{.Tx.OutCount}}</dd>
+  </dl>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Inputs <span class="muted">({{.Tx.InCount}})</span></h2></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>From</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+      {{range $i, $in := .Tx.Inputs}}
+        <tr>
+          <td class="muted">{{$i}}</td>
+          <td class="mono">
+            {{if $in.IsCoinbase}}<span class="badge coinbase">coinbase</span>
+            {{else if $in.Address}}<a href="/address/{{$in.Address}}">{{$in.Address}}</a>
+            {{else}}<span class="muted">{{short $in.PrevTxID}}:{{$in.PrevIndex}}</span>{{end}}
+          </td>
+          <td class="num">{{if $in.ValueKnown}}{{$.FormatYTN $in.Value}} YTN{{else}}<span class="muted">unknown</span>{{end}}</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="3" class="empty">No inputs.</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Outputs <span class="muted">({{.Tx.OutCount}})</span></h2></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>To</th><th>Type</th><th class="num">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+      {{range .Tx.Outputs}}
+        <tr>
+          <td class="muted">{{.Index}}</td>
+          <td class="mono">{{if .Address}}<a href="/address/{{.Address}}">{{.Address}}</a>{{else}}<span class="muted">non-standard</span>{{end}}</td>
+          <td><span class="badge">{{.Type}}</span></td>
+          <td class="num">{{$.FormatYTN .Value}} YTN</td>
+          <td>{{if .Spent}}<span class="badge out">spent</span>{{else}}<span class="badge in">unspent</span>{{end}}</td>
+        </tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{end}}

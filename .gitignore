@@ -1,0 +1,25 @@
+# Runtime data (multi-GB index, block files, logs)
+/data/
+/run/
+*.log
+
+# Local configuration (contains RPC credentials / captcha secret)
+/config.json
+
+# Built binaries
+/yenten-explorer
+/explorer
+/explorer-*
+
+# Release artifacts (publish via GitHub Releases instead)
+/dist/
+*.tar.gz
+*.sha256
+
+# Local tooling / editor
+/opencode.sh
+.DS_Store
+*.swp
+
+# Test/coverage output
+/coverage.out

@@ -1,0 +1,30 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>Blocks</h1>
+  <span class="muted">Page {{.Page}}</span>
+</div>
+<div class="table-wrap panel">
+  <table class="table">
+    <thead><tr><th>Height</th><th>Age</th><th>Hash</th><th class="num">Txs</th><th class="num">Size</th><th class="num">Difficulty</th></tr></thead>
+    <tbody>
+    {{range .Blocks}}
+      <tr>
+        <td><a class="strong" href="/block/{{.Hash}}">{{fmtInt .Height}}</a></td>
+        <td class="muted nowrap">{{$.Age .Time}}</td>
+        <td class="mono"><a href="/block/{{.Hash}}">{{short .Hash}}</a></td>
+        <td class="num">{{.TxCount}}</td>
+        <td class="num muted">{{.Size}} B</td>
+        <td class="num muted">{{fmtDiff .Difficulty}}</td>
+      </tr>
+    {{else}}
+      <tr><td colspan="6" class="empty">No blocks indexed yet.</td></tr>
+    {{end}}
+    </tbody>
+  </table>
+</div>
+<nav class="pager">
+  {{if .PrevURL}}<a class="btn ghost" href="{{.PrevURL}}">← Newer</a>{{else}}<span class="btn ghost disabled">← Newer</span>{{end}}
+  <span class="muted">Page {{.Page}}</span>
+  {{if .NextURL}}<a class="btn ghost" href="{{.NextURL}}">Older →</a>{{else}}<span class="btn ghost disabled">Older →</span>{{end}}
+</nav>
+{{end}}

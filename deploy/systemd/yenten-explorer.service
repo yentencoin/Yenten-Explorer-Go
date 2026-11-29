@@ -1,0 +1,42 @@
+[Unit]
+Description=Yenten Block Explorer
+Documentation=https://github.com/yentencoin/Yenten-Explorer-Go
+Documentation=https://github.com/yentencoin/yenten
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=yenten-explorer
+Group=yenten-explorer
+ExecStart=/usr/local/bin/yenten-explorer -config /etc/yenten-explorer/config.json
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=40s
+
+# Hardening.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=false
+ReadWritePaths=/var/lib/yenten-explorer
+
+# Resource limits (tune to host).
+LimitNOFILE=65536
+MemoryMax=2G
+
+# Logging goes to the journal (rotated by systemd/journald).
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=yenten-explorer
+
+[Install]
+WantedBy=multi-user.target

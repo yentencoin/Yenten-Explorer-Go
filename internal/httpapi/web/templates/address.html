@@ -1,0 +1,41 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>Address</h1>
+</div>
+
+<div class="addr-head panel">
+  <div class="mono addr-full copyable" data-copy="{{.Addr.Address}}">{{.Addr.Address}}</div>
+</div>
+
+<section class="kpi-grid">
+  <div class="kpi"><span class="kpi-label">Balance</span><span class="kpi-value">{{.FormatYTN2 .Addr.Balance}} <small>YTN</small></span></div>
+  <div class="kpi"><span class="kpi-label">Received</span><span class="kpi-value">{{.FormatYTN2 .Addr.Received}} <small>YTN</small></span></div>
+  <div class="kpi"><span class="kpi-label">Sent</span><span class="kpi-value">{{.FormatYTN2 .Addr.Sent}} <small>YTN</small></span></div>
+  <div class="kpi"><span class="kpi-label">Transactions</span><span class="kpi-value">{{fmtInt .Addr.TxCount}}</span></div>
+  <div class="kpi"><span class="kpi-label">UTXOs</span><span class="kpi-value">{{fmtInt .Addr.UTXOCount}}</span></div>
+  <div class="kpi"><span class="kpi-label">First seen</span><span class="kpi-value">{{fmtInt .Addr.FirstHeight}}</span><span class="kpi-sub">height</span></div>
+</section>
+
+<div class="panel">
+  <div class="panel-head"><h2>History</h2></div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>TxID</th><th>Height</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+      {{range .Addr.History}}
+        <tr>
+          <td class="mono"><a href="/tx/{{.TxID}}">{{short .TxID}}</a></td>
+          <td><a href="/block/{{.Height}}">{{fmtInt .Height}}</a></td>
+          <td class="num {{if gt .Delta 0}}amt-in{{else}}amt-out{{end}}">{{if gt .Delta 0}}+{{end}}{{$.FormatYTN .Delta}} YTN</td>
+        </tr>
+      {{else}}
+        <tr><td colspan="3" class="empty">No history.</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+  </div>
+</div>
+<nav class="pager">
+  {{if .NextURL}}<a class="btn ghost" href="{{.NextURL}}" rel="next">Older →</a>{{else}}<span class="muted">End of history</span>{{end}}
+</nav>
+{{end}}

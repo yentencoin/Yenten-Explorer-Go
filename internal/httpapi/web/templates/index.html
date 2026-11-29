@@ -1,0 +1,115 @@
+{{define "content"}}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Yenten <span class="accent">Explorer</span></h1>
+    <p class="muted">Explore blocks, transactions and addresses on the Yenten (YTN) blockchain.</p>
+  </div>
+  {{if .Tip}}<div class="hero-badges">
+    <span class="pill status-{{.StatusClass}}"><span class="dot"></span>{{.NetworkStatus}}</span>
+    <span class="pill ghost">Height {{fmtInt .Tip.Height}}</span>
+  </div>{{end}}
+</section>
+
+{{if .Snapshot}}
+<div class="notice">
+  <strong>Snapshot mode.</strong> Serving imported archive data as of height {{fmtInt .Tip.Height}} ({{.Age .Tip.Time}}). Live sync is not currently active.
+</div>
+{{end}}
+
+<section class="kpi-grid">
+  <div class="kpi">
+    <span class="kpi-label">Height</span>
+    <span class="kpi-value">{{if .Tip}}{{fmtInt .Tip.Height}}{{else}}—{{end}}</span>
+    <span class="kpi-sub">{{if .Tip}}{{.Age .Tip.Time}}{{end}}</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Difficulty</span>
+    <span class="kpi-value">{{if .Tip}}{{fmtDiff .Tip.Difficulty}}{{else}}—{{end}}</span>
+    <span class="kpi-sub">current</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Hashrate (est.)</span>
+    <span class="kpi-value">{{if .Stats}}{{fmtHashrate .Stats.Hashrate}}{{else}}—{{end}}</span>
+    <span class="kpi-sub">network</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Transactions</span>
+    <span class="kpi-value">{{if .Stats}}{{fmtInt .Stats.TxCount}}{{else}}—{{end}}</span>
+    <span class="kpi-sub">indexed</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">Addresses</span>
+    <span class="kpi-value">{{if .Stats}}{{fmtInt .Stats.AddressCount}}{{else}}—{{end}}</span>
+    <span class="kpi-sub">seen</span>
+  </div>
+  <div class="kpi">
+    <span class="kpi-label">UTXOs</span>
+    <span class="kpi-value">{{if .Stats}}{{fmtInt .Stats.UTXOCount}}{{else}}—{{end}}</span>
+    <span class="kpi-sub">unspent</span>
+  </div>
+</section>
+
+<section class="panel-grid">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Latest Blocks</h2>
+      <a class="link-more" href="/blocks">View all →</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Height</th><th>Age</th><th>Hash</th><th class="num">Txs</th><th class="num">Size</th></tr></thead>
+        <tbody>
+        {{range .Blocks}}
+          <tr>
+            <td><a class="strong" href="/block/{{.Hash}}">{{fmtInt .Height}}</a></td>
+            <td class="muted nowrap">{{$.Age .Time}}</td>
+            <td class="mono"><a href="/block/{{.Hash}}">{{short .Hash}}</a></td>
+            <td class="num">{{.TxCount}}</td>
+            <td class="num muted">{{.Size}} B</td>
+          </tr>
+        {{else}}
+          <tr><td colspan="5" class="empty">No blocks indexed yet.</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <aside class="side-col">
+    <div class="panel">
+      <div class="panel-head"><h2>Network</h2></div>
+      <ul class="kv-list">
+        <li><span>Status</span><span class="pill status-{{.StatusClass}}"><span class="dot"></span>{{.NetworkStatus}}</span></li>
+        {{if .Tip}}<li><span>Mode</span><span>{{modeLabel .Tip.Mode}}</span></li>
+        <li><span>Best block</span><span class="mono">{{short .Tip.Hash}}</span></li>
+        <li><span>Block time</span><span>{{fmtTime .Tip.Time}}</span></li>{{end}}
+        {{if .Stats}}<li><span>Blocks indexed</span><span>{{fmtInt .Stats.BlockCount}}</span></li>{{end}}
+      </ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Supply</h2></div>
+      <ul class="kv-list">
+        <li><span>Mined supply</span><span>{{.MinedSupply}} YTN</span></li>
+        <li><span>Next halving</span><span>Block {{fmtInt .NextHalvingHeight}}</span></li>
+      </ul>
+      <div class="progress" title="Halving progress">
+        <div class="progress-bar" style="width: {{.HalvingPct}}%"></div>
+      </div>
+      <div class="progress-label muted">{{.HalvingPct}}% to next halving</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Activity (last {{len .Blocks}} blocks)</h2></div>
+      <div class="spark-block">
+        <span class="spark-label">Difficulty</span>
+        <div class="spark-wrap accent">{{.DifficultySpark}}</div>
+      </div>
+      <div class="spark-block">
+        <span class="spark-label">Transactions / block</span>
+        <div class="spark-wrap">{{.TxSpark}}</div>
+      </div>
+    </div>
+  </aside>
+</section>
+{{end}}

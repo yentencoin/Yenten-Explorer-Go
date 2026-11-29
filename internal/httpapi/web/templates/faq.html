@@ -1,0 +1,15 @@
+{{define "content"}}
+<div class="page-head"><h1>Frequently Asked Questions</h1></div>
+<article class="prose panel">
+  <h2>Why is the explorer in snapshot mode?</h2>
+  <p>During initial import from the official bootstrap archive, the explorer serves data as of the last imported block and clearly shows the snapshot height and time. Once live sync (P2P or RPC) is active, the status changes to <em>LIVE</em>.</p>
+  <h2>Can I run this without yentend?</h2>
+  <p>Yes. The explorer imports the official <code>yenten_block_data_standard.7z</code> archive and can follow the chain through its built-in multi-peer P2P client. A running Yenten Core is optional and only used as an alternative source or for cross-checking.</p>
+  <h2>How are balances calculated?</h2>
+  <p>From the indexed UTXO set built while processing the active chain. The rich list is recomputed periodically by a background job.</p>
+  <h2>Why do some pages ask for verification?</h2>
+  <p>To protect the service from overload and automated scraping, clients that exceed basic quotas may be asked to solve a short visual task. Normal browsing stays within free limits.</p>
+  <h2>Are explorer pages indexed by search engines?</h2>
+  <p>Only the home page, informational pages and the rich list are indexable. Block, transaction, address, search and API pages are explicitly marked <code>noindex</code>.</p>
+</article>
+{{end}}

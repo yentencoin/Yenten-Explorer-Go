@@ -1,0 +1,85 @@
+# Project status
+
+Updated: 2026-11-29 (v1.1.0). See `DEVELOPMENT_LOG.md` for the dated record and
+`DEVELOPMENT_STAGES.md` for per-stage acceptance criteria.
+
+## Current version
+
+**1.2.0** — redesigned web UI (light default + dark toggle, gold accent, charts,
+copy-to-clipboard, LIVE status pill) on top of 1.1.0's multi-peer P2P,
+header-level fork/Reorg, corrected `PowLimit`/early nBits, transactional header
+cache, and wired `dial_retries`/`enable_live`. Schema **v3** (unchanged; existing
+DB opens without migration/reindex).
+
+## Verified (this environment)
+
+- **Build/tests**: `go build ./...`; `go test ./...` → **15 packages ok**;
+  `go vet ./...` clean; `go test -race` clean for p2p/indexer/config/consensus;
+  `gofmt` clean.
+- **Go**: 1.26 (floor from `golang.org/x/*`).
+- **Live P2P** against the real Yenten network with the user's synced DB:
+  3 simultaneous peers, PoW+nBits+MTP validated, tip advanced and caught up,
+  `phase=live`, graceful shutdown closed all connections.
+
+## Done
+
+### Web UI (v1.2.0)
+- Design system with light/dark themes and a gold accent; responsive layout,
+  sticky header, mobile nav, SVG logo/favicon.
+- Home: KPI cards, Latest Blocks, Network/Supply panels (mined supply, next
+  halving, progress), inline-SVG activity sparklines computed from already-loaded
+  data (no new DB queries).
+- Styled blocks/block/tx/address/richlist/search/info/challenge pages; fee and
+  confirmations on tx; copy-to-clipboard; rank medals; in/out address history.
+- LIVE/SNAPSHOT/SYNCING status pill backed by a persisted indexer phase.
+- Static assets served correctly (fs.Sub + StripPrefix) with immutable caching.
+
+### Correctness
+- **Header-level fork/Reorg**: alternative branches anchored at the common
+  ancestor are fully validated (connectivity, identity hash, Yespower PoW, nBits,
+  MTP) and compared by **cumulative chainwork** (not height or peer count). Only a
+  strictly heavier branch triggers a `ForkError`; the indexer rolls back to the
+  ancestor (bounded by `reorg_depth_guard` and the undo window) and applies the new
+  branch. No index/UTXO/stat/undo change happens before the reorg. Too-deep forks
+  are refused with `ErrReorgTooDeep` and leave the DB untouched.
+- **Transactional header cache**: validated batches are committed only after the
+  whole batch passes; failures leave the cache unchanged.
+- **Early nBits**: fixed a critical `PowLimit` transcription bug (was 2^254, now
+  the correct 2^238 / compact `0x1e3fffff`); early blocks are now actually checked
+  against `PowLimitCompact`, later blocks against DGW. Real-block vectors pinned.
+- **Undo**: aggregated per-address-per-block deltas with exact FirstHeight/
+  LastHeight restore (from v1.0.x review, retained).
+
+### P2P
+- Real **multi-peer** pool (`max_peers` concurrent connections), per-connection
+  request serialization, parallel dialing, duplicate-address removal.
+- Misbehavior → disconnect + quarantine; transient → backoff + failover; block
+  downloads distributed across peers and merged by requested order.
+- `dial_retries` and `enable_live` wired and effective.
+- Structured diagnostics and `Status()` pool snapshot.
+
+### Data/queries/performance/HTTP (from v1.0.x review, retained)
+- `revertChainStats` (fees, best_height/time); exclusive history pagination;
+  deterministic `GetTxInclusion`; global `utxo_count` + `W:` address UTXO index;
+  min-heap rich list; HTTP `MaxConns`/`MaxBodyBytes`/expensive semaphore/byte-bounded
+  cache with invalidation; bounded SEO bot verification; safe `prune-undo`.
+
+## Known limitations
+
+- **P2P is not a full consensus validator**: it validates PoW, the difficulty
+  schedule, header connectivity, timestamps and merkle (indexer), and selects by
+  chainwork, but does not reimplement script/signature/BIP validation. Treat it as
+  a data source, not a trustless node. P2P requires `verify_pow=true`.
+- **Single header chain per poll**: a peer that cannot anchor to the local chain
+  is ignored (not banned). Full multi-peer header voting (adopting the heaviest
+  across peers) is future work; blocks are already fetched from multiple peers.
+- **arm64**: Yespower requires CGO; no aarch64 cross-toolchain in this env.
+- **Full 2.3M-block reindex** not re-run here (disk); validated by unit/race tests
+  and live sync.
+
+## Next tasks
+
+1. Multi-peer header voting (compare chains from several peers before selecting).
+2. Compact Block (BIP152) relay.
+3. CI release binaries (amd64/arm64) + checksums.
+4. Optional Prometheus metrics for peer pool/quarantine.

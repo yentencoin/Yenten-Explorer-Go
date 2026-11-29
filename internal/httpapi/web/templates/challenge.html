@@ -1,0 +1,24 @@
+{{define "content"}}
+<div class="page-head"><h1>Verification Required</h1></div>
+<div class="panel captcha" data-challenge="{{.ChallengeID}}">
+  <p class="prompt">{{.Prompt}}</p>
+  <p class="muted">You've made many requests quickly, or the server is busy. Solving this short task keeps the explorer available for everyone.</p>
+  <div class="captcha-target">
+    <svg viewBox="0 0 100 100" width="84" height="84" class="target-svg">{{.TargetSVG}}</svg>
+  </div>
+  <form method="post" action="/challenge/verify">
+    <input type="hidden" name="id" value="{{.ChallengeID}}">
+    <div class="captcha-options">
+    {{range .Options}}
+      <label class="captcha-option">
+        <input type="radio" name="answer" value="{{.Index}}" required>
+        <svg viewBox="0 0 100 100" width="72" height="72">{{.SVG}}</svg>
+        <span class="key">{{.Label}}</span>
+      </label>
+    {{end}}
+    </div>
+    <button class="btn primary" type="submit">Verify</button>
+  </form>
+  <p class="muted small">Keyboard: each option is a radio button — use Tab and arrow keys, then submit.</p>
+</div>
+{{end}}

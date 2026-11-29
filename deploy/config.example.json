@@ -1,0 +1,134 @@
+{
+  // === Data location ===
+  // data_dir: root directory for the Pebble index and (by default) extracted blocks.
+  "data_dir": "/var/lib/yenten-explorer",
+  // source_mode: "archive" (offline bootstrap snapshot), "p2p" (live via peers),
+  // or "rpc" (live via a Yenten Core node). Default: archive.
+  "source_mode": "archive",
+  // blocks_dir: directory containing blk*.dat (+ blocks/index) for archive mode.
+  // Default: <data_dir>/blocks.
+  "blocks_dir": "/var/lib/yenten-explorer/blocks",
+  // bootstrap_archive: path to the official 6.0.4 standard .7z (used by -bootstrap).
+  "bootstrap_archive": "/var/lib/yenten-explorer/yenten_block_data_standard.7z",
+  // log_level: debug | info | warn | error. Default: info.
+  "log_level": "info",
+
+  "pebble": {
+    // cache_bytes: Pebble block cache size in bytes. Default: 268435456 (256 MiB).
+    "cache_bytes": 268435456,
+    // memtable_bytes: Pebble memtable size in bytes. Default: 67108864 (64 MiB).
+    "memtable_bytes": 67108864,
+    // max_open_files: soft limit on open SST files. Default: 512.
+    "max_open_files": 512
+  },
+
+  "indexer": {
+    // batch_size: max blocks applied per sync step. Default: 2000.
+    "batch_size": 2000,
+    // workers: parallel blk parse workers during archive recovery. Default: 4.
+    "workers": 4,
+    // reorg_depth_guard: maximum chain reorg depth the indexer will roll back.
+    // Reorgs deeper than this are refused (no partial rollback). Default: 100.
+    "reorg_depth_guard": 100,
+    // verify_pow: verify Yespower PoW + difficulty schedule. REQUIRED true for
+    // source_mode=p2p; optional for archive (trusted snapshot). Default: false.
+    "verify_pow": false,
+    // undo_window: how many recent blocks keep undo data for reorg rollback.
+    // Must be >= reorg_depth_guard. Default: 5000.
+    "undo_window": 5000
+  },
+
+  "p2p": {
+    // peers: list of host:port seeds (Yenten mainnet port 9981). Duplicates are
+    // ignored. Required when source_mode=p2p.
+    "peers": [
+      "127.0.0.1:9981"
+    ],
+    // max_peers: maximum simultaneous outbound P2P connections (1..64).
+    // Headers are validated on one chain; block downloads are spread across the
+    // connected peers. Default: 8.
+    "max_peers": 8,
+    // connect_timeout: TCP dial + handshake timeout per peer. Default: 10s.
+    "connect_timeout": "10s",
+    // read_timeout: per-message read timeout from a peer. Default: 30s.
+    "read_timeout": "30s",
+    // dial_retries: how many times a single peer is dialed (with exponential
+    // backoff) in one connect cycle before moving on to other peers. 1..50.
+    // Default: 5.
+    "dial_retries": 5,
+    // user_agent: P2P subversion string sent in the version message.
+    "user_agent": "/YentenExplorer:1.2.4/",
+    // enable_live: true keeps polling peers for new blocks after catch-up and
+    // performs continuous fork/reorg checks. false performs a one-shot catch-up
+    // then stops polling (HTTP keeps serving the last checkpoint; next start
+    // resumes). Applies to p2p; for archive/rpc false stops polling after catch-up.
+    // Default: false.
+    "enable_live": false
+  },
+
+  "rpc": {
+    // url: Yenten Core JSON-RPC endpoint (localhost/private only; never public).
+    "url": "",
+    // user/password: RPC credentials (prefer cookie_file or env instead).
+    "user": "",
+    "password": "",
+    // cookie_file: path to Yenten Core's .cookie (overrides user/password).
+    "cookie_file": "",
+    // timeout: per-RPC-call timeout. Default: 15s.
+    "timeout": "15s"
+  },
+
+  "http": {
+    // bind_addr: listen address. Default 127.0.0.1:8080 (localhost only).
+    "bind_addr": "127.0.0.1:8080",
+    // tls_cert_file / tls_key_file: enable in-process HTTPS when both are set.
+    "tls_cert_file": "",
+    "tls_key_file": "",
+    // Timeouts (Go duration strings). Defaults shown.
+    "read_timeout": "15s",
+    "write_timeout": "30s",
+    "idle_timeout": "120s",
+    "header_timeout": "10s",
+    // max_header_bytes: max HTTP request header size. Default: 65536.
+    "max_header_bytes": 65536,
+    // max_body_bytes: max request body size (413 above this). Default: 1048576.
+    "max_body_bytes": 1048576,
+    // max_conns: max simultaneous TCP connections (enforced at the listener).
+    // Default: 512.
+    "max_conns": 512,
+    // rate_per_second / burst: base token-bucket limit per IP. Default: 5 / 20.
+    "rate_per_second": 5,
+    "burst": 20,
+    // elevated_rate / elevated_burst: quota after solving CAPTCHA. Default: 20 / 60.
+    "elevated_rate": 20,
+    "elevated_burst": 60,
+    // max_in_flight: global concurrent HTTP requests. Default: 256.
+    "max_in_flight": 256,
+    // expensive_slots: semaphore for expensive queries (address/richlist/search).
+    // Default: 16.
+    "expensive_slots": 16,
+    // cache_ttl / cache_max_size / cache_max_bytes: response cache TTL, max
+    // entries and max total bytes. Defaults: 30s / 4096 / 67108864 (64 MiB).
+    "cache_ttl": "30s",
+    "cache_max_size": 4096,
+    "cache_max_bytes": 67108864,
+    // CAPTCHA (second access tier).
+    "captcha_enabled": true,
+    "captcha_ttl": "2m",
+    "captcha_max_tries": 3,
+    // captcha_secret: long random hex; set it so elevation cookies survive restarts.
+    "captcha_secret": "REPLACE_WITH_LONG_RANDOM_SECRET",
+    "captcha_cookie_ttl": "30m",
+    // escalate_after: denied requests within escalate_window before a challenge.
+    "escalate_after": 30,
+    "escalate_window": "1m",
+    // max_page_size: max items per paginated response. Default: 100.
+    "max_page_size": 100,
+    // request_timeout: per-request context timeout. Default: 10s.
+    "request_timeout": "10s"
+  },
+
+  // trusted_proxies: CIDRs whose X-Forwarded-For is trusted (e.g. Cloudflare).
+  // Empty = never trust XFF (direct access). Example: ["173.245.48.0/20", ...].
+  "trusted_proxies": []
+}

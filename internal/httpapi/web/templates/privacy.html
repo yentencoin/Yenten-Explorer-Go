@@ -1,0 +1,16 @@
+{{define "content"}}
+<div class="page-head"><h1>Privacy Policy</h1></div>
+<article class="prose panel">
+  <p>This explorer collects the minimum data necessary to operate and protect the service.</p>
+  <h2>What is collected</h2>
+  <ul>
+    <li>IP address and request path, used only transiently for rate limiting and abuse prevention. Rate-limit buckets are bounded and expire automatically.</li>
+    <li>Aggregate request counters for monitoring. No cookies are set for tracking.</li>
+    <li>If a client solves a verification challenge, a single short-lived signed cookie is set to grant an elevated (but still limited) quota. It contains no personal information.</li>
+  </ul>
+  <h2>What is not collected</h2>
+  <p>No accounts, no advertising identifiers, no cross-site tracking, no sale of data. We do not log passwords, tokens, cookies, or full secret headers.</p>
+  <h2>Third parties</h2>
+  <p>The site may be served behind an optional CDN/WAF (e.g. Cloudflare). In that case client IPs are taken from trusted proxy ranges only.</p>
+</article>
+{{end}}
