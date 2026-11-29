@@ -1,16 +1,16 @@
 # Project status
 
-Updated: 2026-11-29 (v1.2.4). See `DEVELOPMENT_LOG.md` for the dated record and
+Updated: 2026-11-29 (v1.2.5). See `DEVELOPMENT_LOG.md` for the dated record and
 `DEVELOPMENT_STAGES.md` for per-stage acceptance criteria.
 
 ## Current version
 
-**1.2.4** — hashrate now matches the network: 120-block `getnetworkhashps`-style
-average (sum of work over the last 120 blocks divided by the actual timespan),
-verified against `explorer.yentencoin.info` (~246.6 vs ~247.3 KH/s). On top of
-1.2.0's web redesign, 1.1.0's multi-peer P2P, header-level fork/Reorg, corrected
-`PowLimit`/early nBits, and transactional header cache. Schema **v3** (unchanged;
-existing DB opens without migration/reindex).
+**1.2.5** — footer now shows the version and links to the GitHub repository;
+the About page documents the project, its advantages, source, releases and docs.
+On top of 1.2.4's network-accurate hashrate (120-block `getnetworkhashps`-style
+average), 1.2.0's web redesign, 1.1.0's multi-peer P2P, header-level fork/Reorg,
+corrected `PowLimit`/early nBits, and transactional header cache. Schema **v3**
+(unchanged; existing DB opens without migration/reindex).
 
 ## Verified (this environment)
 

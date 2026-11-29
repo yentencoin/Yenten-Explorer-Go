@@ -1,7 +1,17 @@
 {{define "content"}}
 <div class="page-head"><h1>About</h1></div>
 <article class="prose panel">
-  <p>Yenten Explorer is an independent, self-hosted block explorer for the <strong>Yenten (YTN)</strong> cryptocurrency. It indexes the blockchain directly from official block data and the peer-to-peer network — without requiring a running <code>yentend</code> wallet.</p>
+  <p><strong>Yenten Block Explorer Go</strong> is an independent, open-source, self-hosted block explorer for the <strong>Yenten (YTN)</strong> cryptocurrency. It indexes the blockchain directly from official block data and the peer-to-peer network — without requiring a running <code>yentend</code> wallet.</p>
+
+  <h2>Why this explorer</h2>
+  <ul>
+    <li><strong>Fast</strong> — a lean single-process Go implementation with an embedded Pebble database; no external database or web server.</li>
+    <li><strong>Low memory usage</strong> — bounded caches and streaming block import keep the resident set small.</li>
+    <li><strong>Minimal disk footprint</strong> — a compact on-disk schema that adds little over the raw <code>blk*.dat</code> files.</li>
+    <li><strong>Simple to install and run</strong> — one binary plus a JSON config, prebuilt releases and helper scripts.</li>
+    <li><strong>Near-instant synchronization</strong> — blocks are read directly from <code>blk*.dat</code> and processed in multiple threads.</li>
+  </ul>
+
   <h2>Architecture</h2>
   <ul>
     <li>A single Go process serving HTTPS directly (Go templates, embedded assets).</li>
@@ -9,8 +19,18 @@
     <li>Block sources: the official bootstrap archive (offline import), a built-in multi-peer P2P client, or optional Yenten Core RPC for cross-checking.</li>
     <li>Two-tier load protection: always-on rate limits and, after escalation, a lightweight visual challenge.</li>
   </ul>
+
   <h2>Data</h2>
   <p>All amounts are stored as integer minimal units (1 YTN = 100,000,000 units). The explorer never uses floating point for money. Unknown or non-standard scripts are shown without an invented address.</p>
+
+  <h2>Source &amp; version</h2>
+  <ul>
+    <li>Version: <strong>v{{.Version}}</strong></li>
+    <li>Source code (MIT): <a href="https://github.com/yentencoin/Yenten-Explorer-Go" rel="noopener noreferrer" target="_blank">github.com/yentencoin/Yenten-Explorer-Go</a></li>
+    <li>Releases: <a href="https://github.com/yentencoin/Yenten-Explorer-Go/releases" rel="noopener noreferrer" target="_blank">prebuilt linux/amd64 and linux/arm64 binaries</a></li>
+    <li>Documentation: <a href="https://github.com/yentencoin/Yenten-Explorer-Go#readme" rel="noopener noreferrer" target="_blank">README</a> and <a href="https://github.com/yentencoin/Yenten-Explorer-Go/blob/main/INSTALL.md" rel="noopener noreferrer" target="_blank">INSTALL</a></li>
+  </ul>
+
   <p class="muted">This site is not affiliated with the Yenten Core developers. It is provided as-is for informational purposes.</p>
 </article>
 {{end}}

@@ -632,3 +632,14 @@ transient pre-reorg view; the persisted chain matches the network.
   variants, port 9982).
 - `readme_full_ru.md`: same examples in the configuration section.
 - Verified `config.Load("deploy/config.example.json")`: 9 peers, rpc url parsed.
+
+## 2026-11-29 — v1.2.5: footer GitHub link + refreshed About page
+
+- `pageData` now carries the build version (`appver.Version`), available to every
+  template via `baseData`.
+- Footer: shows `Version v{{.Version}}` and adds a **GitHub** link to
+  https://github.com/yentencoin/Yenten-Explorer-Go.
+- About page rewritten: project name, advantages (fast, low RAM, minimal disk,
+  easy install, near-instant multithreaded sync), architecture, data model, and
+  Source & version links (repo, releases, README/INSTALL).
+- Version bumped to **1.2.5** (user_agent, RU doc header updated).

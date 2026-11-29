@@ -193,7 +193,7 @@ cp deploy/config.example.json config.json
 
 ```bash
 ./yenten-explorer -version
-# yenten-explorer 1.2.4
+# yenten-explorer 1.2.5
 ```
 
 ## 7. Конфигурация

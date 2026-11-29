@@ -65,7 +65,7 @@
     // Default: 5.
     "dial_retries": 5,
     // user_agent: P2P subversion string sent in the version message.
-    "user_agent": "/YentenExplorer:1.2.4/",
+    "user_agent": "/YentenExplorer:1.2.5/",
     // enable_live: true keeps polling peers for new blocks after catch-up and
     // performs continuous fork/reorg checks. false performs a one-shot catch-up
     // then stops polling (HTTP keeps serving the last checkpoint; next start

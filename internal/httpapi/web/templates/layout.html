@@ -63,7 +63,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <strong>Yenten Explorer</strong>
-      <span class="muted">Independent YTN block explorer · Yenten Core 6.0.4 format</span>
+      <span class="muted">Version v{{.Version}} · Independent YTN block explorer · Yenten Core 6.0.4 format</span>
     </div>
     <div class="footer-meta">
       {{if .Tip}}<span class="muted">Tip {{fmtInt .Tip.Height}} · {{.NetworkStatus}} · {{modeLabel .Tip.Mode}}</span>{{end}}
@@ -74,6 +74,7 @@
       <a href="/terms">Terms</a>
       <a href="/privacy">Privacy</a>
       <a href="/api/v1/tip">API</a>
+      <a href="https://github.com/yentencoin/Yenten-Explorer-Go" rel="noopener noreferrer" target="_blank" title="Source code on GitHub">GitHub</a>
     </nav>
   </div>
 </footer>

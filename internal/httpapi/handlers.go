@@ -14,11 +14,13 @@ import (
 	"github.com/yentencoin/Yenten-Explorer-Go/internal/schema"
 	"github.com/yentencoin/Yenten-Explorer-Go/internal/seo"
 	"github.com/yentencoin/Yenten-Explorer-Go/internal/store"
+	appver "github.com/yentencoin/Yenten-Explorer-Go/internal/version"
 )
 
 // pageData is the base template model.
 type pageData struct {
 	Title     string
+	Version   string
 	NoIndex   bool
 	TipLine   string
 	ModeNote  string
@@ -71,7 +73,7 @@ func (s *Server) tipLine() string {
 }
 
 func (s *Server) baseData(title string, noindex bool) *pageData {
-	d := &pageData{Title: title, NoIndex: noindex, Snapshot: s.snapshot}
+	d := &pageData{Title: title, Version: appver.Version, NoIndex: noindex, Snapshot: s.snapshot}
 	if t, err := s.q.Tip(nil); err == nil {
 		d.Tip = t
 		d.TipLine = fmt.Sprintf("height %d · mode %s", t.Height, modeName(t.Mode))
