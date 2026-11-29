@@ -24,9 +24,12 @@ existing DB opens without migration/reindex).
 - **Canonical chain**: block hashes at 2333450/2333455/2333480 match
   `explorer.yentencoin.info` `getblockhash`.
 - **CI**: `.github/workflows/build.yml` — vet+test on ubuntu-latest; binaries
-  built in an `ubuntu:20.04` container (glibc 2.31, so they run on 20.04+),
-  linux/amd64 + linux/arm64; tag `v*` publishes a GitHub Release with the
-  archives and sha256 sums.
+  built natively per arch inside an `ubuntu:20.04` container (glibc 2.31, so they
+  run on 20.04+): `ubuntu-latest`/amd64 and `ubuntu-24.04-arm`/arm64. Tag `v*`
+  publishes a GitHub Release with the archives and sha256 sums.
+- **Release v1.2.4**: <https://github.com/yentencoin/Yenten-Explorer-Go/releases/tag/v1.2.4>
+  — verified `linux/amd64` (max GLIBC_2.14) and `linux/arm64` (max GLIBC_2.17);
+  the amd64 binary runs and reports `yenten-explorer 1.2.4`.
 
 ## Done
 

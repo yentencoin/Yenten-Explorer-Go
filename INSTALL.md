@@ -23,6 +23,11 @@ sudo apt-get install -y build-essential pkg-config ca-certificates curl
 
 ## 2. Build
 
+Prebuilt `linux/amd64` and `linux/arm64` archives are published on the
+[Releases](https://github.com/yentencoin/Yenten-Explorer-Go/releases) page. They
+are built on Ubuntu 20.04 (glibc 2.31) and run on Ubuntu 20.04 and newer, so you
+can skip the build step and unpack a release instead.
+
 ```bash
 git clone https://github.com/yentencoin/Yenten-Explorer-Go yenten-explorer
 cd yenten-explorer

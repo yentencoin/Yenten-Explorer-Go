@@ -13,6 +13,10 @@ secondary source/verifier).
 
 **Repository:** <https://github.com/yentencoin/Yenten-Explorer-Go>
 
+**Prebuilt binaries:** [Releases](https://github.com/yentencoin/Yenten-Explorer-Go/releases) —
+`linux/amd64` and `linux/arm64`, built on Ubuntu 20.04 (glibc 2.31), so they run
+on Ubuntu 20.04 and newer.
+
 ## Features
 
 - **Independent indexing** from official block data; builds its own tx index, so

@@ -596,3 +596,15 @@ transient pre-reorg view; the persisted chain matches the network.
     (`gcc-aarch64-linux-gnu` cross);
   - `release` on tags `v*` → GitHub Release with `.tar.gz` + `.sha256`.
 - Tagged `v1.2.4`; the release is produced by CI (not from the local `dist/`).
+
+### CI details (same day)
+
+- Container jobs default to `sh` (dash), not bash: `${VAR::7}` and
+  `set -o pipefail` failed with exit code 2. Fixed with
+  `defaults.run.shell: bash` on the build job and a POSIX-safe version step.
+- Cross-compiling cgo (yespower) with `gcc-aarch64-linux-gnu` failed; replaced
+  with a native matrix: `ubuntu-latest`/amd64 + `ubuntu-24.04-arm`/arm64, both
+  inside `ubuntu:20.04`.
+- Tag `v1.2.4` (on the CI-fix commit) built and published the release; assets
+  verified: amd64 max `GLIBC_2.14`, arm64 max `GLIBC_2.17`, amd64 runs and
+  prints `yenten-explorer 1.2.4`.
