@@ -608,3 +608,15 @@ transient pre-reorg view; the persisted chain matches the network.
 - Tag `v1.2.4` (on the CI-fix commit) built and published the release; assets
   verified: amd64 max `GLIBC_2.14`, arm64 max `GLIBC_2.17`, amd64 runs and
   prints `yenten-explorer 1.2.4`.
+
+## 2026-11-29 — bilingual scripts + README advantages
+
+- `scripts/*.sh`: added an English header/usage block before the existing Russian
+  one, so `-h/--help` prints English first, then Russian. Added `-h/--help` to
+  `bootstrap.sh`, `fetch-bootstrap.sh`, `run.sh`, `status.sh`, `stop.sh` and
+  `install-systemd.sh`; `usage()` now resolves relative paths via `ORIG_PWD`, so
+  help works when launched from any directory.
+- `scripts/README.md`: English documentation first, then the Russian section.
+- `README.md`: added **Why Yenten Explorer** — faster than other explorers,
+  lower RAM, minimal disk footprint, simple install, near-instant multithreaded
+  sync by reading `blk*.dat` directly.

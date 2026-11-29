@@ -1,3 +1,13 @@
+# Shared functions and variables for all Yenten Explorer scripts.
+# Sourced by other scripts. Not meant to be run directly.
+#
+# Overridable variables (env):
+#   BIN        — output binary path (default ./yenten-explorer)
+#   CONFIG     — JSON config path (default ./config.json)
+#   DATA_DIR   — data directory (default ./data)
+#   ARCHIVE    — .7z archive path (default $DATA_DIR/yenten_block_data_standard.7z)
+#   LOG_LEVEL  — debug|info|warn|error (default info)
+# ---
 # Общие функции и переменные для всех скриптов проекта Yenten Explorer.
 # Подключается через `source` из других скриптов. Не запускается напрямую.
 #
@@ -9,6 +19,9 @@
 #   LOG_LEVEL  — debug|info|warn|error (по умолчанию info)
 
 set -euo pipefail
+
+# Original working directory (used to resolve relative script paths after cd).
+ORIG_PWD="$(pwd)"
 
 # Корень репозитория (каталог, где лежит scripts/).
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -72,5 +85,9 @@ require_config() {
 # Печать блока комментариев-заголовка скрипта (строки 2..N до первой не-# строки).
 usage() {
   local file="$1"
+  case "${file}" in
+    /*) ;;
+    *) file="${ORIG_PWD}/${file#./}" ;;
+  esac
   awk 'NR==1{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "${file}"
 }

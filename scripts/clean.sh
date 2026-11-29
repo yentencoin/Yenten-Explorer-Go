@@ -1,4 +1,11 @@
 #!/usr/bin/env bash
+# clean.sh — remove build artifacts and (optionally) data.
+#
+# Usage:
+#   ./scripts/clean.sh            # remove the binary, dist/, run/, coverage.out
+#   ./scripts/clean.sh --all      # ALSO remove data/ (Pebble, blocks) — DANGEROUS!
+#   ./scripts/clean.sh --db       # only the Pebble directory (data/pebble)
+# ---
 # clean.sh — очистка артефактов сборки и (опционально) данных.
 #
 # Использование:

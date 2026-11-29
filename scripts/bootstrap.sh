@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# bootstrap.sh — unpack the official .7z archive into the blocks directory.
+#
+# Usage:
+#   ./scripts/bootstrap.sh                       # from $ARCHIVE to $DATA_DIR/blocks
+#   ./scripts/bootstrap.sh /path/archive.7z      # explicit archive path
+#   ARCHIVE=/x.7z DATA_DIR=/data ./scripts/bootstrap.sh
+#
+# Extracts blk*.dat and blocks/index; chainstate is not extracted.
+# The archive is checked before unpacking; the checksum is verified when a
+# ${ARCHIVE}.sha256 file is present.
+# ---
 # bootstrap.sh — распаковка официального .7z архива в каталог блоков.
 #
 # Использование:
@@ -11,6 +22,10 @@
 # файл ${ARCHIVE}.sha256.
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+
+case "${1:-}" in
+  -h|--help) usage "${BASH_SOURCE[0]}"; exit 0 ;;
+esac
 
 require_bin
 

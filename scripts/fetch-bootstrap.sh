@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# fetch-bootstrap.sh — download the official Yenten 6.0.4 bootstrap archive (standard).
+#
+# Usage:
+#   ./scripts/fetch-bootstrap.sh                # download to $ARCHIVE (resumable)
+#   ./scripts/fetch-bootstrap.sh --check        # verify SHA-256 and exit
+#
+# Only the official standard archive is downloaded (NOT txindex). Resuming is
+# supported (curl -C -). If the official checksum is known, put it in
+# ${ARCHIVE}.sha256 and run with --check.
+# ---
 # fetch-bootstrap.sh — скачать официальный bootstrap-архив Yenten 6.0.4 (standard).
 #
 # Использование:
@@ -10,6 +20,10 @@
 # положите её в файл ${ARCHIVE}.sha256 и запустите с --check.
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+
+case "${1:-}" in
+  -h|--help) usage "${BASH_SOURCE[0]}"; exit 0 ;;
+esac
 
 need curl
 mkdir -p "$(dirname "${ARCHIVE}")"

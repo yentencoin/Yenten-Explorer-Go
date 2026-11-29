@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+# install-systemd.sh — install Yenten Explorer as a systemd service.
+#
+# Usage (root required):
+#   sudo ./scripts/install-systemd.sh
+#   sudo APP_USER=yenten-explorer DATA_DIR=/var/lib/yenten-explorer \
+#        CONFIG=/etc/yenten-explorer/config.json ./scripts/install-systemd.sh
+#
+# What it does:
+#   1) creates a system user (if missing);
+#   2) copies the binary to /usr/local/bin;
+#   3) prepares /etc/yenten-explorer/config.json (from the example, if missing);
+#   4) installs and enables the unit file;
+#   5) validates it and prints the status.
+# ---
 # install-systemd.sh — установить Yenten Explorer как systemd-сервис.
 #
 # Использование (нужен root):
@@ -14,6 +28,10 @@
 #   5) проверяет синтаксис и печатает статус.
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+
+case "${1:-}" in
+  -h|--help) usage "${BASH_SOURCE[0]}"; exit 0 ;;
+esac
 
 [ "$(id -u)" -eq 0 ] || die "нужны права root (sudo)"
 

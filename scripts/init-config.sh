@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# init-config.sh — create config.json from the example, with paths and a secret.
+#
+# Usage:
+#   ./scripts/init-config.sh                       # interactive/defaults
+#   ./scripts/init-config.sh --bind 0.0.0.0:8080   # set the bind address
+#   ./scripts/init-config.sh --mode p2p --peers 1.2.3.4:9981,5.6.7.8:9981
+#   ./scripts/init-config.sh --force               # overwrite an existing config
+#
+# Creates ${CONFIG} (default ./config.json) from deploy/config.example.json,
+# fills in data_dir/blocks_dir and generates a strong captcha_secret.
+# ---
 # init-config.sh — создать config.json из примера с настройкой путей и секрета.
 #
 # Использование:

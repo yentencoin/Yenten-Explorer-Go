@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# start.sh — start Yenten Explorer in the background with a PID file and log.
+#
+# Usage:
+#   ./scripts/start.sh                         # start in the background
+#   LOG_LEVEL=debug ./scripts/start.sh
+#
+# Variables: BIN, CONFIG, RUN_DIR (default ./run), LOG_LEVEL.
+# PID:   ${RUN_DIR}/explorer.pid
+# Log:   ${RUN_DIR}/explorer.log
+# ---
 # start.sh — фоновый запуск Yenten Explorer с PID-файлом и логом.
 #
 # Использование:

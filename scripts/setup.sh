@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# setup.sh — fully prepare the environment: check dependencies, build the
+# binary, download and unpack the official bootstrap archive, create the config.
+#
+# Usage:
+#   ./scripts/setup.sh                         # everything (with defaults)
+#   ./scripts/setup.sh --skip-download        # don't download the archive (already present)
+#   ./scripts/setup.sh --bind 0.0.0.0:8080 --mode p2p --peers 1.2.3.4:9981
+#   ./scripts/setup.sh --force                 # overwrite the config
+#
+# On success: ./scripts/start.sh   (or systemd — see INSTALL.md)
+# ---
 # setup.sh — полностью подготовить окружение: проверить зависимости, собрать
 # бинарник, скачать и распаковать официальный bootstrap-архив, создать конфиг.
 #

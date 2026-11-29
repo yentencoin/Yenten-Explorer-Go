@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# stop.sh — stop the background Yenten Explorer (graceful, via the PID file).
+#
+# Usage:
+#   ./scripts/stop.sh          # SIGTERM and wait (up to 40s)
+#   STOP_TIMEOUT=60 ./scripts/stop.sh
+# ---
 # stop.sh — остановка фонового Yenten Explorer (graceful, по PID-файлу).
 #
 # Использование:
@@ -6,6 +12,10 @@
 #   STOP_TIMEOUT=60 ./scripts/stop.sh
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+
+case "${1:-}" in
+  -h|--help) usage "${BASH_SOURCE[0]}"; exit 0 ;;
+esac
 
 RUN_DIR="${RUN_DIR:-${ROOT_DIR}/run}"
 PID_FILE="${RUN_DIR}/explorer.pid"

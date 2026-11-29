@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# build-all.sh — build for several architectures (linux/amd64, linux/arm64).
+#
+# Usage:
+#   ./scripts/build-all.sh              # build amd64 and arm64 into dist/
+#   ./scripts/build-all.sh --strip      # with strip flags
+#
+# Requirements: arm64 needs aarch64-linux-gnu-gcc (see INSTALL.md §10).
+# Artifacts go to dist/yenten-explorer-<os>-<arch> and are SHA-256 hashed.
+# ---
 # build-all.sh — сборка под несколько архитектур (linux/amd64, linux/arm64).
 #
 # Использование:

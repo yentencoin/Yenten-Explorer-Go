@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+# build.sh — compile Yenten Explorer into a single binary.
+#
+# Usage:
+#   ./scripts/build.sh                 # normal build (CGO enabled for Yespower)
+#   ./scripts/build.sh --strip         # drop debug info (-s -w)
+#   ./scripts/build.sh --race          # build with the race detector (for tests)
+#   GOARCH=arm64 ./scripts/build.sh    # cross-build (needs aarch64-gcc, see INSTALL.md)
+#
+# Environment: BIN (output path), GOOS, GOARCH, CGO_ENABLED.
+# ---
 # build.sh — компиляция Yenten Explorer в один бинарник.
 #
 # Использование:

@@ -17,6 +17,22 @@ secondary source/verifier).
 `linux/amd64` and `linux/arm64`, built on Ubuntu 20.04 (glibc 2.31), so they run
 on Ubuntu 20.04 and newer.
 
+## Why Yenten Explorer
+
+- **Much faster than other explorers.** A lean single-process Go implementation
+  with an embedded Pebble database — no external database, web server or
+  `yentend` in the hot path.
+- **Lower memory usage.** Bounded caches and streaming block import keep the
+  resident set small even while indexing millions of blocks.
+- **Minimal disk footprint.** The compact on-disk schema adds little over the
+  raw `blk*.dat` files, and there is no separate SQL/NoSQL server.
+- **Simple to install and run.** One binary plus a JSON config; prebuilt
+  `linux/amd64` and `linux/arm64` releases, or `./scripts/setup.sh` for a
+  one-shot install.
+- **Near-instant synchronization.** Blocks are read directly from `blk*.dat`
+  and processed in multiple threads, so the initial import finishes very
+  quickly.
+
 ## Features
 
 - **Independent indexing** from official block data; builds its own tx index, so

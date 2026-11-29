@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# test.sh — run tests, the race detector, vet and formatting checks.
+#
+# Usage:
+#   ./scripts/test.sh            # go test ./...
+#   ./scripts/test.sh --race     # go test -race ./...
+#   ./scripts/test.sh --all      # tests + race + vet + gofmt-check
+#   ./scripts/test.sh --cover    # with a coverage report (coverage.out)
+# ---
 # test.sh — запуск тестов, race-детектора, vet и проверки форматирования.
 #
 # Использование:

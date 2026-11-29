@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# status.sh — process status and health check of a running explorer.
+#
+# Usage:
+#   ./scripts/status.sh
+#   HTTP_ADDR=127.0.0.1:8080 ./scripts/status.sh
+# ---
 # status.sh — статус процесса и health-проверка работающего explorer.
 #
 # Использование:
@@ -6,6 +12,10 @@
 #   HTTP_ADDR=127.0.0.1:8080 ./scripts/status.sh
 
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
+
+case "${1:-}" in
+  -h|--help) usage "${BASH_SOURCE[0]}"; exit 0 ;;
+esac
 
 RUN_DIR="${RUN_DIR:-${ROOT_DIR}/run}"
 PID_FILE="${RUN_DIR}/explorer.pid"
