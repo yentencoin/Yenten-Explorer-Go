@@ -30,12 +30,13 @@ import (
 
 // Challenge is the server-side state for an issued challenge.
 type Challenge struct {
-	ID       string
-	Answer   int // index of correct option
-	N        int // number of options
-	Created  time.Time
-	Tries    int
-	MaxTries int
+	ID        string
+	Answer    int    // index of correct option
+	N         int    // number of options
+	ClientKey string // optional caller binding (HTTP client IP)
+	Created   time.Time
+	Tries     int
+	MaxTries  int
 	// prompt fields for rendering
 	Shape  Shape
 	Target Shape
@@ -123,6 +124,12 @@ var colors = []string{"#2b6cb0", "#2f855a", "#b7791f", "#c53030", "#6b46c1"}
 // the target", where the target is one shape; options are distinct shapes so the
 // answer is unambiguous. Each challenge randomizes shapes/colors/ordering.
 func (s *Service) Issue() (*Issue, error) {
+	return s.IssueFor("")
+}
+
+// IssueFor creates a challenge optionally bound to a client key. A bound
+// challenge can only be verified by the same client key.
+func (s *Service) IssueFor(clientKey string) (*Issue, error) {
 	var rb [16]byte
 	if _, err := rand.Read(rb[:]); err != nil {
 		return nil, err
@@ -156,13 +163,14 @@ func (s *Service) Issue() (*Issue, error) {
 	}
 
 	c := &Challenge{
-		ID:       id,
-		Answer:   targetIdx,
-		N:        n,
-		Created:  time.Now(),
-		MaxTries: s.maxTries,
-		Shape:    opts[targetIdx].Shape,
-		Target:   target,
+		ID:        id,
+		Answer:    targetIdx,
+		N:         n,
+		ClientKey: clientKey,
+		Created:   time.Now(),
+		MaxTries:  s.maxTries,
+		Shape:     opts[targetIdx].Shape,
+		Target:    target,
 	}
 	s.mu.Lock()
 	s.gcLocked(time.Now())
@@ -184,6 +192,11 @@ func (s *Service) Issue() (*Issue, error) {
 // (single-use) and returns a signed token valid for cookieTTL. On failure it
 // increments the attempt count and, if exhausted, deletes the challenge.
 func (s *Service) Verify(id string, answer int) (token string, ok bool, remaining int) {
+	return s.VerifyFor(id, answer, "")
+}
+
+// VerifyFor checks an answer and its optional client binding.
+func (s *Service) VerifyFor(id string, answer int, clientKey string) (token string, ok bool, remaining int) {
 	s.mu.Lock()
 	c, exists := s.store[id]
 	if !exists {
@@ -192,6 +205,10 @@ func (s *Service) Verify(id string, answer int) (token string, ok bool, remainin
 	}
 	if time.Since(c.Created) > s.ttl {
 		delete(s.store, id)
+		s.mu.Unlock()
+		return "", false, 0
+	}
+	if c.ClientKey != clientKey {
 		s.mu.Unlock()
 		return "", false, 0
 	}

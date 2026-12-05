@@ -1,16 +1,19 @@
 # Project status
 
-Updated: 2026-11-29 (v1.2.5). See `DEVELOPMENT_LOG.md` for the dated record and
+Updated: 2026-12-05 (v1.2.6). See `DEVELOPMENT_LOG.md` for the dated record and
 `DEVELOPMENT_STAGES.md` for per-stage acceptance criteria.
 
 ## Current version
 
-**1.2.5** — footer now shows the version and links to the GitHub repository;
-the About page documents the project, its advantages, source, releases and docs.
-On top of 1.2.4's network-accurate hashrate (120-block `getnetworkhashps`-style
-average), 1.2.0's web redesign, 1.1.0's multi-peer P2P, header-level fork/Reorg,
-corrected `PowLimit`/early nBits, and transactional header cache. Schema **v3**
-(unchanged; existing DB opens without migration/reindex).
+**1.2.6** — CAPTCHA fixes: SVG shapes render again (`template.HTML` for trusted
+`captcha.SVGPath` fragments), challenges are bound to the client IP
+(`IssueFor`/`VerifyFor`), an IP stays in the CAPTCHA tier (`pending`) until it
+solves the challenge, and every challenge render is logged (`client_ip`, `path`,
+`status`). Dark theme no longer resets on navigation: the early theme script is
+now an external `/static/theme.js` (the inline script was blocked by the
+`script-src 'self'` CSP). On top of 1.2.5's footer/About and 1.2.4's
+network-accurate hashrate (120-block `getnetworkhashps`-style average). Schema
+**v3** (unchanged; existing DB opens without migration/reindex).
 
 ## Verified (this environment)
 

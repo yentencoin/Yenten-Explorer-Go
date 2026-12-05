@@ -57,14 +57,14 @@ type pageData struct {
 	// challenge
 	ChallengeID string
 	Prompt      string
-	TargetSVG   string
+	TargetSVG   template.HTML
 	Options     []challengeOption
 }
 
 type challengeOption struct {
 	Index int
 	Label string
-	SVG   string
+	SVG   template.HTML
 }
 
 func (s *Server) tipLine() string {

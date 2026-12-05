@@ -643,3 +643,23 @@ transient pre-reorg view; the persisted chain matches the network.
   easy install, near-instant multithreaded sync), architecture, data model, and
   Source & version links (repo, releases, README/INSTALL).
 - Version bumped to **1.2.5** (user_agent, RU doc header updated).
+
+## 2026-12-05 — v1.2.6: CAPTCHA + dark-theme fixes (ported from fix.zip)
+
+Ported the other-LLM fixes, leaving out unrelated multi-coin changes:
+
+- **CAPTCHA rendering**: `pageData.TargetSVG` and `challengeOption.SVG` are now
+  `template.HTML`; only trusted fragments from `captcha.SVGPath` (fixed shape
+  allowlist) are placed there, so the SVGs are no longer HTML-escaped.
+- **CAPTCHA state**: `escEntry.pending` keeps an IP in the CAPTCHA tier after
+  escalation until a challenge is solved; `gate` checks pending before the
+  normal/elevated limiters; `markPending`/`clearPending` maintain it.
+- **IP binding**: `captcha.Service.IssueFor`/`VerifyFor` bind a challenge to the
+  client key (HTTP `clientIP`); a challenge cannot be solved from another IP.
+- **Logging**: each challenge render logs `client_ip`, `path`, `status`.
+- **Dark theme**: the early theme script was inline and blocked by
+  `Content-Security-Policy: script-src 'self'`, so the theme reset on every
+  navigation. Moved it to `/static/theme.js` (embedded, CSP-allowed).
+- Added tests: `TestIssueForBinding`, `TestEscalationPending`.
+- `go test ./...` → 15 packages ok; live-checked challenge SVG (raw `<svg>`),
+  captcha log line, and `/static/theme.js`.

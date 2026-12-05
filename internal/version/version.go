@@ -4,7 +4,7 @@
 package version
 
 // Version is the semantic version of Yenten Explorer.
-const Version = "1.2.5"
+const Version = "1.2.6"
 
 // UserAgent is the P2P subversion string sent to peers.
 const UserAgent = "/YentenExplorer:" + Version + "/"

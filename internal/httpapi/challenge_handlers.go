@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"errors"
+	"html/template"
 	"net/http"
 	"strconv"
 
@@ -14,7 +15,8 @@ func (s *Server) renderChallenge(w http.ResponseWriter, r *http.Request, status 
 		http.Error(w, "verification unavailable", http.StatusServiceUnavailable)
 		return
 	}
-	issue, err := s.captcha.Issue()
+	ip := s.clientIP(r)
+	issue, err := s.captcha.IssueFor(ip)
 	if err != nil {
 		http.Error(w, "cannot issue challenge", http.StatusInternalServerError)
 		return
@@ -23,11 +25,12 @@ func (s *Server) renderChallenge(w http.ResponseWriter, r *http.Request, status 
 	d.ChallengeID = issue.ID
 	d.Prompt = issue.Prompt
 	// target SVG from the correct option
-	d.TargetSVG = captcha.SVGPath(targetKind(issue))
+	d.TargetSVG = template.HTML(captcha.SVGPath(targetKind(issue)))
 	d.Options = make([]challengeOption, len(issue.Options))
 	for i, o := range issue.Options {
-		d.Options[i] = challengeOption{Index: i, Label: o.Label, SVG: captcha.SVGPath(o.Shape.Kind)}
+		d.Options[i] = challengeOption{Index: i, Label: o.Label, SVG: template.HTML(captcha.SVGPath(o.Shape.Kind))}
 	}
+	s.logger.Info("http: captcha shown", "client_ip", ip, "path", r.URL.Path, "status", status)
 	s.render(w, status, "challenge", d)
 }
 
@@ -71,7 +74,8 @@ func (s *Server) handleChallengeVerify(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "bad request", http.StatusBadRequest)
 		return
 	}
-	token, ok, remaining := s.captcha.Verify(id, answer)
+	ip := s.clientIP(r)
+	token, ok, remaining := s.captcha.VerifyFor(id, answer, ip)
 	if !ok {
 		// Invalid/expired: do not elevate. Provide a fresh challenge or 429.
 		w.Header().Set("Retry-After", "2")
@@ -84,6 +88,7 @@ func (s *Server) handleChallengeVerify(w http.ResponseWriter, r *http.Request) {
 		s.renderChallengeWithNotice(w, r, http.StatusBadRequest, "Incorrect. Please try the new task.")
 		return
 	}
+	s.esc.clearPending(ip)
 	http.SetCookie(w, &http.Cookie{
 		Name:     "explorer_elev",
 		Value:    token,
@@ -99,7 +104,8 @@ func (s *Server) handleChallengeVerify(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) renderChallengeWithNotice(w http.ResponseWriter, r *http.Request, status int, notice string) {
-	issue, err := s.captcha.Issue()
+	ip := s.clientIP(r)
+	issue, err := s.captcha.IssueFor(ip)
 	if err != nil {
 		http.Error(w, "cannot issue challenge", http.StatusInternalServerError)
 		return
@@ -108,10 +114,11 @@ func (s *Server) renderChallengeWithNotice(w http.ResponseWriter, r *http.Reques
 	d.Error = notice
 	d.ChallengeID = issue.ID
 	d.Prompt = issue.Prompt
-	d.TargetSVG = captcha.SVGPath(issueTargetKind(issue))
+	d.TargetSVG = template.HTML(captcha.SVGPath(issueTargetKind(issue)))
 	d.Options = make([]challengeOption, len(issue.Options))
 	for i, o := range issue.Options {
-		d.Options[i] = challengeOption{Index: i, Label: o.Label, SVG: captcha.SVGPath(o.Shape.Kind)}
+		d.Options[i] = challengeOption{Index: i, Label: o.Label, SVG: template.HTML(captcha.SVGPath(o.Shape.Kind))}
 	}
+	s.logger.Info("http: captcha shown", "client_ip", ip, "path", r.URL.Path, "status", status)
 	s.render(w, status, "challenge", d)
 }

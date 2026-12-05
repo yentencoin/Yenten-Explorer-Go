@@ -21,6 +21,7 @@ type escalation struct {
 type escEntry struct {
 	count       int
 	windowStart time.Time
+	pending     bool
 }
 
 func newEscalation(threshold int, window time.Duration, max int) *escalation {
@@ -45,7 +46,7 @@ func (e *escalation) shouldChallenge(ip string) bool {
 	if now.Sub(e.lastGC) > 30*time.Second {
 		e.lastGC = now
 		for k, v := range e.counts {
-			if now.Sub(v.windowStart) > e.window {
+			if !v.pending && now.Sub(v.windowStart) > e.window {
 				delete(e.counts, k)
 			}
 		}
@@ -68,6 +69,42 @@ func (e *escalation) shouldChallenge(ip string) bool {
 	}
 	ent.count++
 	return ent.count >= e.threshold
+}
+
+// isPending reports whether an IP must solve a CAPTCHA before normal requests.
+func (e *escalation) isPending(ip string) bool {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.counts[ip] != nil && e.counts[ip].pending
+}
+
+// markPending keeps an IP in the CAPTCHA tier until it solves a challenge.
+func (e *escalation) markPending(ip string) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	ent := e.counts[ip]
+	if ent == nil {
+		if len(e.counts) >= e.max {
+			for k, v := range e.counts {
+				if !v.pending {
+					delete(e.counts, k)
+					break
+				}
+			}
+		}
+		ent = &escEntry{windowStart: time.Now()}
+		e.counts[ip] = ent
+	}
+	ent.pending = true
+}
+
+// clearPending removes the CAPTCHA requirement after successful verification.
+func (e *escalation) clearPending(ip string) {
+	e.mu.Lock()
+	if ent := e.counts[ip]; ent != nil {
+		delete(e.counts, ip)
+	}
+	e.mu.Unlock()
 }
 
 // respCache is a small bounded LRU-ish TTL cache for rendered responses.

@@ -112,3 +112,27 @@ func TestBoundedState(t *testing.T) {
 		t.Fatalf("state exceeded bound: %d", n)
 	}
 }
+
+func TestIssueForBinding(t *testing.T) {
+	s := New(Config{Secret: "test", TTL: time.Minute, MaxTries: 3, CookieTTL: time.Minute})
+	iss, err := s.IssueFor("1.2.3.4")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.mu.Lock()
+	correct := s.store[iss.ID].Answer
+	s.mu.Unlock()
+
+	// A challenge bound to one client key must not verify from another.
+	if _, ok, _ := s.VerifyFor(iss.ID, correct, "5.6.7.8"); ok {
+		t.Fatal("challenge verified from a different client key")
+	}
+	// The issuing client can still solve it.
+	tok, ok, _ := s.VerifyFor(iss.ID, correct, "1.2.3.4")
+	if !ok || tok == "" {
+		t.Fatal("challenge should verify from the issuing client key")
+	}
+	if !s.VerifyToken(tok) {
+		t.Fatal("token should verify")
+	}
+}

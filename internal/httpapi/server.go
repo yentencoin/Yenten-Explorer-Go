@@ -345,6 +345,11 @@ type gateResult struct {
 // (still bounded) quota. Verified search bots bypass challenges on SEO pages.
 func (s *Server) gate(w http.ResponseWriter, r *http.Request, limiter *ratelimit.Limiter, cost float64, isSEO bool) *gateResult {
 	ip := s.clientIP(r)
+	// Once escalation has shown a challenge, keep this IP on the challenge page
+	// until it successfully verifies, even if a quota bucket later refills.
+	if s.captcha != nil && s.esc.isPending(ip) {
+		return &gateResult{challenge: true, retryAfter: 2}
+	}
 	// Always-on global in-flight already applied. Elevated tokens get the elevated
 	// bucket; everyone still subject to global caps.
 	elevated := false
@@ -357,6 +362,7 @@ func (s *Server) gate(w http.ResponseWriter, r *http.Request, limiter *ratelimit
 		if s.elevatedLimit.AllowN(ip, cost) {
 			return &gateResult{allow: true}
 		}
+		s.esc.markPending(ip)
 		return &gateResult{challenge: true, retryAfter: 1}
 	}
 
@@ -378,6 +384,7 @@ func (s *Server) gate(w http.ResponseWriter, r *http.Request, limiter *ratelimit
 	}
 	// Escalate only if the escalation tracker says so; otherwise plain 429.
 	if s.esc.shouldChallenge(ip) {
+		s.esc.markPending(ip)
 		return &gateResult{challenge: true, retryAfter: 2}
 	}
 	return &gateResult{allow: false, retryAfter: 2}
