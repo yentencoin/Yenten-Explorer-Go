@@ -24,5 +24,3 @@
 # Test/coverage output
 /coverage.out
 
-# Local archives / patches
-/fix.zip
